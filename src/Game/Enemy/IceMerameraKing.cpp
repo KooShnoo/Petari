@@ -914,7 +914,7 @@ void IceMerameraKingShockWave::attackSensor(HitSensor *pSender, HitSensor *pRece
             TVec3f v16(pSender->mPosition);
             v16.sub(pSender->mPosition);
             MR::calcUpVec(&v15, this);
-            if (!(__fabsf(v16.dot(v15)) < 200.0f)) {
+            if (!(fabsf(v16.dot(v15)) < 200.0f)) {
                 MR::vecKillElement(v16, v15, &v16);
                 MR::sendMsgEnemyAttackFlipToDir(pReceiver, pSender, v16);
             }

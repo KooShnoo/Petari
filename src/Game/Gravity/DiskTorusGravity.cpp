@@ -103,7 +103,7 @@ bool DiskTorusGravity::calcOwnGravityVector(TVec3f *pDest, f32 *pScalar, const T
     }
     else {
         gravity = centralAxisY >= 0.0f ? mRotation.negateInline() : mRotation;
-        distance = __fabsf(centralAxisY);
+        distance = fabsf(centralAxisY);
     }
     
     if(!isInRangeDistance(distance)) {

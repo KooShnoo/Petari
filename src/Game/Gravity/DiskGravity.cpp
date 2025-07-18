@@ -76,7 +76,7 @@ bool DiskGravity::calcOwnGravityVector(TVec3f *pDest, f32 *pDistance, const TVec
 
     if (distanceToCentralAxis <= mWorldRadius) {
         gravity = centralAxisY >= 0.0f ? mWorldNormal.negateInline() : mWorldNormal;
-        distance = __fabsf(centralAxisY);
+        distance = fabsf(centralAxisY);
     }
     else {
         if (!mEnableEdgeGravity) {

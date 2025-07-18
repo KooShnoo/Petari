@@ -26,7 +26,7 @@ s32 IKJoint::checkReachIKTarget(f32 a1, f32 a2, f32 a3) {
         res = 2;
     }
     else {
-        if (a1 < __fabs(a2 - a3)) {
+        if (a1 < fabs(a2 - a3)) {
             res = 1;
         }
         else {
@@ -111,7 +111,7 @@ void IKJoint::getEndJointPosition(TVec3f *pPos) const {
 }
 
 f32 IKJoint::getMinLimitDistance() const {
-    return __fabsf(mRootBoneLength - mMiddleBoneLength);
+    return fabsf(mRootBoneLength - mMiddleBoneLength);
 }
 
 f32 IKJoint::getMaxLimitDistance() const {

@@ -333,7 +333,9 @@ void RingBeam::exeSpread(){
     }else{
         ec = mPosition;
     }
-    JMathInlineVEC::PSVECAdd(&_c0,&(_a8.scaleInline(mSpeed)),&_c0);
+    // JMathInlineVEC::PSVECAdd(&_c0,&(_a8.scaleInline(mSpeed)),&_c0);
+    const JGeometry::TVec3<f32> foo = _a8.scaleInline(mSpeed);
+    JMathInlineVEC::PSVECAdd(&_c0, &foo, &_c0);
     TVec3f temp11 = _c0;
     temp11 -= ec;
     setRadius(PSVECMag(&temp11));
@@ -351,7 +353,7 @@ void RingBeam::exeSpread(){
             temp15 -= temp14;
             MR::normalizeOrZero(&temp15);
             MR::normalizeOrZero(&temp12);
-            float2 = 1.0f-__fabsf(temp13.dot(temp12));
+            float2 = 1.0f-fabsf(temp13.dot(temp12));
             radius = getSensor("Beam")->mRadius;
             _cc = ec + temp15.scaleInline(radius).scaleInline(float2);
         }else{

@@ -25,7 +25,7 @@ void ConeGravity::setTopCutRate(f32 val) {
 
 inline f32 absfInline(f32 &orig, f32 v) {
     orig = v;
-    return __fabsf(v);
+    return fabsf(v);
 }
 
 bool ConeGravity::calcOwnGravityVector(TVec3f *pDest, f32 *pScalar, const TVec3f &rPos) const {

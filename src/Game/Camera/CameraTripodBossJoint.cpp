@@ -64,7 +64,7 @@ void CameraTripodBossJoint::calcIdealPose() {
         _6C = v6;
     }
     else if (CameraLocalUtil::testCameraPadTriggerRoundLeft()) {
-        f32 v8 = __fabs(_70);
+        f32 v8 = fabs(_70);
         s32 v9;
         if (_70 >= 0.0f) {
             v9 = 1;

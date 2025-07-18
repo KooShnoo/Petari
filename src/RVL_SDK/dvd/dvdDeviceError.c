@@ -2,7 +2,7 @@
 #include <revolution/dvd.h>
 #include <revolution/sc.h>
 
-vu8 __OSDeviceCheckCode : (OS_BASE_CACHED + 0x319C);
+vu8 __OSDeviceCheckCode AT_ADDRESS(OS_BASE_CACHED + 0x319C);
 extern u16 OSSetFontEncode(u16);
 extern void __DVDShowFatalMessage(void);
 static u8 CheckBuffer[32] __attribute__ ((aligned(32)));

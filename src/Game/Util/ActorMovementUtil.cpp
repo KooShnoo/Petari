@@ -173,7 +173,7 @@ namespace MR {
         TVec3f* playerPos = getPlayerPos();
         TVec3f stack_8(pActor->mPosition);
         JMathInlineVEC::PSVECSubtract((Vec*)&stack_8, (Vec*)playerPos, (Vec*)&stack_8);
-        float f0 = __fabs(vecKillElement(stack_8, stack_20, &stack_14));
+        float f0 = fabs(vecKillElement(stack_8, stack_20, &stack_14));
         if (a3 < f0) {
             return false;
         }

@@ -44,16 +44,22 @@ typedef int BOOL;
 #define override
 #define noexcept throw()
 #define nullptr NULL
-#elif defined(__CLANGD__)
+#elif defined(__EDITOR_CHECKING__)
 
-#define cpp11(expr) \
+#define allow_cpp11(expr) \
     _Pragma("clang diagnostic push") \
     _Pragma("clang diagnostic ignored \"-Wc++11-extensions\"") \
     expr \
     _Pragma("clang diagnostic pop") 
 
-#define override cpp11(override)
-#define auto cpp11(auto)
+#define allow_cpp17(expr) \
+    _Pragma("clang diagnostic push") \
+    _Pragma("clang diagnostic ignored \"-Wc++17-extensions\"") \
+    expr \
+    _Pragma("clang diagnostic pop") 
+
+#define override allow_cpp11(override)
+#define auto allow_cpp11(auto)
 const auto nullptr = __nullptr;
 #else
 // building with a non-codewarrior compiler is not supported yet
@@ -66,11 +72,7 @@ const auto nullptr = __nullptr;
   #if !__has_extension(c_static_assert)
     #error "language server lacks `_Static_assert` support"
   #endif
-  #define static_assert(cond) \
-    _Pragma("clang diagnostic push") \
-    _Pragma("clang diagnostic ignored \"-Wc++17-extensions\"") \
-    _Static_assert(cond) \
-    _Pragma("clang diagnostic pop")
+  #define static_assert(cond) allow_cpp17(_Static_assert(cond))
 #else
   #define STATIC_ASSERT_CONCAT(a, b) a##b
   #define STATIC_ASSERT_MAKE_NAME(line) STATIC_ASSERT_CONCAT(static_assertion_failed_at_line_, line)

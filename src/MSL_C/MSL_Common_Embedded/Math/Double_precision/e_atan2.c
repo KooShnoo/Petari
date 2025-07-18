@@ -83,7 +83,7 @@ double __ieee754_atan2(double y, double x) {
         z = 0.0;
     }
     else {
-        z = atan(__fabs(y / x));
+        z = atan(fabs(y / x));
     }
 
     switch (m) {

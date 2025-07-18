@@ -1,3 +1,4 @@
+#include <cmath>
 static double atanhi[] = {
     4.63647609000806093515e-01,
     7.85398163397448278999e-01,
@@ -55,7 +56,7 @@ double atan(double x) {
         id = -1;
     }
     else {
-        x = __fabs(x);
+        x = fabs(x);
 
         if (ix < 0x3FF30000) {
             if (ix < 0x3FE60000) {

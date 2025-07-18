@@ -25,7 +25,7 @@ double __kernel_tan(double x, double y, int iy) {
     if (ix < 0x3e300000) {
         if((int)x == 0) {
             if(((ix | *(1 + (int*)&x)) | (iy + 1)) == 0) { 
-                return 1.00000000000000000000e+00 / __fabs(x);
+                return 1.00000000000000000000e+00 / fabs(x);
             }
             else { 
                 return (iy == 1) ? x : -1.00000000000000000000e+00 / x;

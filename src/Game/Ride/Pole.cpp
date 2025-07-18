@@ -530,7 +530,7 @@ bool Pole::receiveOtherMsg(u32 msg, HitSensor *pSender, HitSensor *pReceiver) {
                 MR::vecKillElement(v23, _D8, &v23);
                 f32 v8 = PSVECMag(&v23);
                 f32 v11 = _D8.dot(*MR::getPlayerVelocity());
-                if (__fabsf(v8) < 5.0f && v11 > 1.0f) {
+                if (fabsf(v8) < 5.0f && v11 > 1.0f) {
                     return false;
                 }
                 else {
@@ -724,8 +724,7 @@ bool Pole::tryHandstandTurn() {
 }
 
 bool Pole::isEnableTurn() const {
-    f32 num = __fabsf(getPoleSubPadStickX()); 
-
+    f32 num = fabsf(getPoleSubPadStickX()); 
     if ( num > 0.80000001f) {
         return true;
     }

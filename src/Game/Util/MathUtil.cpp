@@ -418,9 +418,9 @@ namespace MR {
     // MR::turnVecToPlane
 
     int getMinAbsElementIndex(const TVec3f &rVec) {
-        f64 abs_x = __fabs(rVec.x);
-        f64 abs_y = __fabs(rVec.y);
-        f64 abs_z = __fabs(rVec.z);
+        f64 abs_x = fabs(rVec.x);
+        f64 abs_y = fabs(rVec.y);
+        f64 abs_z = fabs(rVec.z);
 
         if (abs_x < abs_y && abs_x < abs_z) {
             return 0;
@@ -456,9 +456,9 @@ namespace MR {
     }
 
     int getMaxAbsElementIndex(const TVec3f &rVec) {
-        f64 abs_x = __fabs(rVec.x);
-        f64 abs_y = __fabs(rVec.y);
-        f64 abs_z = __fabs(rVec.z);
+        f64 abs_x = fabs(rVec.x);
+        f64 abs_y = fabs(rVec.y);
+        f64 abs_z = fabs(rVec.z);
 
         if (abs_x > abs_y && abs_x > abs_z) {
             return 0;

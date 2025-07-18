@@ -1,3 +1,4 @@
+#include <cmath>
 extern int __kernel_rem_pio2(double *, double *, int, int, int, const int *);
 
 static int two_over_pi[] = {
@@ -72,7 +73,7 @@ int __ieee754_rem_pio2(double x, double *y) {
     }
 
     if (ix <= 0x413921FB) {
-        t = __fabs(x);
+        t = fabs(x);
         n = (int)(t * 6.36619772367581382433e-01 + 5.00000000000000000000e-01);
         fn = (double)n;
         r = t - fn * 1.57079632673412561417e+00;

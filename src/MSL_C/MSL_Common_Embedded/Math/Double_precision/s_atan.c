@@ -55,7 +55,7 @@ double atan(double x) {
         id = -1;
     }
     else {
-        x = __fabs(x);
+        x = fabs(x);
 
         if (ix < 0x3FF30000) {
             if (ix < 0x3FE60000) {

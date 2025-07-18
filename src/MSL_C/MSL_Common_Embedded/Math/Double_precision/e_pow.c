@@ -116,7 +116,7 @@ double __ieee754_pow(double x, double y) {
 	    }
 	}
 
-	ax = __fabs(x);
+	ax = fabs(x);
 
 	if (lx == 0) {
 	    if (ix == 0x7FF00000 || ix == 0 || ix == 0x3FF00000) {
