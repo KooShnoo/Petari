@@ -1,10 +1,24 @@
 #ifndef CMATH_H
 #define CMATH_H
 
+#include <revolution/types.h>
+
 #ifdef __cplusplus
 extern "C" {
 #endif
 
+#ifdef __CWCC__
+// when using the codewarrior compiler, __fabs and __fabsf are builtin intrinsics.
+#elif defined(__EDITOR_CHECKING__)
+// dummy implementation for editor tooling
+#define __fabs(x) (x)
+#define __fabsf(x) (x)
+#endif
+
+f64 fabs(f64);
+inline f64 fabs(f64 x) { return __fabs(x); }
+f32 fabsf(f32);
+inline f32 fabsf(f32 x) { return __fabsf(x); }
 inline long double fabsl(long double x) {
     return  __fabs((double)x);
 }

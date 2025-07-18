@@ -1,5 +1,4 @@
-#ifndef TYPES_H
-#define TYPES_H
+#pragma once
 
 typedef signed char s8;
 typedef signed short s16;
@@ -34,13 +33,64 @@ typedef int BOOL;
 #endif
 #endif
 
-#ifndef nullptr
-#ifdef __cplusplus
-#define nullptr 0
+#if defined(__INTELLISENSE__) || defined(__CLANGD__)
+// TODO(KooShnoo): are we happy with this name?
+#define __EDITOR_CHECKING__
+#endif
+
+// C++11 language features
+#if defined(__cplusplus) && __cplusplus < 201103L
+#ifdef __CWCC__
+#define override
+#define noexcept throw()
+#define nullptr NULL
+#elif defined(__CLANGD__)
+
+#define cpp11(expr) \
+    _Pragma("clang diagnostic push") \
+    _Pragma("clang diagnostic ignored \"-Wc++11-extensions\"") \
+    expr \
+    _Pragma("clang diagnostic pop") 
+
+#define override cpp11(override)
+#define auto cpp11(auto)
+const auto nullptr = __nullptr;
+#else
+// building with a non-codewarrior compiler is not supported yet
+#error "non codewarrior compiler unsupported"
 #endif
 #endif
 
-#define AT_ADDRESS(xyz) : (xyz)
+// Main static assert macro
+#ifdef __EDITOR_CHECKING__
+  #if !__has_extension(c_static_assert)
+    #error "language server lacks `_Static_assert` support"
+  #endif
+  #define static_assert(cond) \
+    _Pragma("clang diagnostic push") \
+    _Pragma("clang diagnostic ignored \"-Wc++17-extensions\"") \
+    _Static_assert(cond) \
+    _Pragma("clang diagnostic pop")
+#else
+  #define STATIC_ASSERT_CONCAT(a, b) a##b
+  #define STATIC_ASSERT_MAKE_NAME(line) STATIC_ASSERT_CONCAT(static_assertion_failed_at_line_, line)
+  #define static_assert(cond) \
+      typedef char STATIC_ASSERT_MAKE_NAME(__LINE__)[(cond) ? 1 : -1]
+#endif
+
+#ifdef __CWCC__
+// codewarrior-specific syntax
+#define AT_ADDRESS(addr) : (addr)
+#elif defined(__EDITOR_CHECKING__)
+// dummy implementations for editor tooling
+#define AT_ADDRESS(addr)
+#define asm
+#define __attribute__(x)
+#define __declspec(x)
+#else
+// building with a non-codewarrior compiler is not supported yet
+#error "workarounds for codewarrior's language extensions unimplemented"
+#endif
 
 #define NO_INLINE __attribute__((noinline))
 
@@ -55,5 +105,3 @@ typedef int BOOL;
 #define ROUND_UP(x, align) (((x) + (align)-1) & (-(align)))
 #define ROUND_UP_PTR(x, align)                                                 \
   ((void *)((((u32)(x)) + (align)-1) & (~((align)-1))))
-
-#endif // TYPES_H
