@@ -5,6 +5,7 @@
 // #include "math_types.hpp"
 #include "JSystem/JGeometry/TUtil.hpp"
 #include "math_types.hpp"
+#include "revolution/types.h"
 #include <JSystem/JMath/JMath.hpp>
 
 namespace JGeometry {
@@ -141,12 +142,12 @@ namespace JGeometry {
             register f32 b_x;
             register f32 a_x;
     
-            asm {
+            ASM_BLOCK(
                 psq_l a_x, 0(v_a), 0, 0
                 lfs b_x, 8(v_a)
                 psq_st a_x, 0(v_b), 0, 0
                 stfs b_x, 8(v_b)
-            };
+            );
         }
 
         // Can't be NO_INLINE (gets inlined in DiskGravity::DiskGravity())
@@ -329,12 +330,12 @@ namespace JGeometry {
             register f32 b_x;
             register f32 a_x;
     
-            asm {
+            ASM_BLOCK(
                 psq_l a_x, 0(v_a), 0, 0
                 lfs b_x, 8(v_a)
                 psq_st a_x, 0(v_b), 0, 0
                 stfs b_x, 8(v_b)
-            };
+            );
         }
 
         inline void setPSZeroVec() {
@@ -344,12 +345,12 @@ namespace JGeometry {
             register f32 b_x;
             register f32 a_x;
     
-            asm {
+            ASM_BLOCK(
                 psq_l a_x, 0(v_a), 0, 0
                 lfs b_x, 8(v_a)
                 psq_st a_x, 0(v_b), 0, 0
                 stfs b_x, 8(v_b)
-            };
+            );
         }
 
         void add(const TVec3<f32> &b) NO_INLINE {

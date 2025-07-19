@@ -83,10 +83,12 @@ const auto nullptr = __nullptr;
 #ifdef __CWCC__
 // codewarrior-specific syntax
 #define AT_ADDRESS(addr) : (addr)
+#define ASM_BLOCK asm
 #elif defined(__EDITOR_CHECKING__)
 // dummy implementations for editor tooling
 #define AT_ADDRESS(addr)
 #define asm
+#define ASM_BLOCK(...)
 #define __attribute__(x)
 #define __declspec(x)
 #else
