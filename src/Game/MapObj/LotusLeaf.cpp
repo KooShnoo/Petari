@@ -88,7 +88,7 @@ void LotusLeaf::convergeToInitPos() {
         }
     } else {
         mVelocity.y -= 0.04f;
-        mVelocity.y = (mVelocity.y >= 0.1f) ? mVelocity.y : 0.01f;
+        mVelocity.y = (mVelocity.y >= 0.1f) ? mVelocity.y : 0.1f;
         if ((mPosition.y + mVelocity.y) <= mInitialPos.y) {
             mPosition.y = mInitialPos.y;
             mVelocity.zero();
