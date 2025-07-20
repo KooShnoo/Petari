@@ -59,7 +59,7 @@ const TVec3f& MarioActor::getTransForCamera() const {
 void MarioActor::updateTransForCamera() {
     if (_EA5 == false) {
         if (isNerve(&NrvMarioActor::MarioActorNrvGameOverBlackHole::sInstance)) {
-            mTransForCamera = (_F50 * 0.1f).translate(mTransForCamera * 0.9f);
+            mTransForCamera = (mBlackHolePosition * 0.1f).translate(mTransForCamera * 0.9f);
             return;
         }
         if (mMario->isStatusActive(0x10) || mMario->isStatusActive(0x1e)) {

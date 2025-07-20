@@ -308,6 +308,7 @@ public:
 
     void checkTornado();
     void resetTornado();
+    void calcTornadoTilt(); // wip
     f32 getBlurOffset() const;
     void reflectWallOnSpinning(const TVec3f &, u16);
     void forceStopTornado();
