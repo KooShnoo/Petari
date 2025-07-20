@@ -1,4 +1,5 @@
 #include "Game/Animation/XanimeCore.hpp"
+#include "JSystem/JGeometry/TVecInlines.hpp"
 
 void XanimeTrack::init() {
     _0 = 0;

@@ -2,10 +2,8 @@
 
 #include "Inline.hpp"
 #include <revolution.h>
-// #include "math_types.hpp"
-#include "JSystem/JGeometry/TUtil.hpp"
 #include "math_types.hpp"
-#include "revolution/types.h"
+#include "JSystem/JGeometry/TUtil.hpp"
 #include <JSystem/JMath/JMath.hpp>
 
 namespace JGeometry {
@@ -266,7 +264,7 @@ namespace JGeometry {
         }
 
         inline void set(f32 val) {
-            x = val;
+            z = val;
             y = val;
             z = val;
         }
@@ -388,20 +386,12 @@ namespace JGeometry {
             this->z *= -1.0f;
         }
 
-        void scale(f32 scale){
-            this->x *= scale;
-            this->y *= scale;
-            this->z *= scale;
-        };
+        void scale(f32);
         void scale(f32, const TVec3 &);
         void negate();
         f32 squared() const;
         f32 squared(const TVec3 &) const;
-        void zero(){
-            z = 0.0f;
-            y = 0.0f;
-            x = 0.0f;
-        };
+        void zero();
         
         bool isZero() const {
             return squareMag() <= 0.0000038146973f;

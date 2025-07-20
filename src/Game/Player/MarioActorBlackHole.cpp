@@ -1,3 +1,4 @@
+#include "JSystem/JGeometry/TVecInlines.hpp"
 #include "Game/Player/MarioActor.hpp"
 #include "Game/Player/MarioConst.hpp"
 #include "Game/Enemy/KariKariDirector.hpp"
@@ -27,7 +28,7 @@ void MarioActor::exeGameOverBlackHole2(){
     if(MR::isFirstStep(this)){
         MR::setCubeBgmChangeInvalid();
         MR::clearBgmQueue();
-        if(!(mBlackHole->tryStartDemoCamera()) && !(mMario->mMovementStates_HIGH_WORD)){
+        if(!(mBlackHole->tryStartDemoCamera()) && !(mMario->mMovementStates._37)){
             MR::startBlackHoleCamera("ブラックホール",mBlackHolePosition,mPosition);
         }
         _F44 = false;
@@ -80,7 +81,7 @@ void MarioActor::exeGameOverBlackHole2(){
     if(scale < mConst->getTable()->mBlackHoleScaleLimit){
         scale = mConst->getTable()->mBlackHoleScaleLimit;
     }
-    mScale.set(scale);
+    mScale.set(scale, scale, scale);
     mPosition = mBlackHolePosition + mPosRelativeToBlackHole;
     mVelocity.zero();
 }

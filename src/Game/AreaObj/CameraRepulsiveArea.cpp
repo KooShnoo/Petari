@@ -1,5 +1,6 @@
 #include "Game/AreaObj/CameraRepulsiveArea.hpp"
 #include "Game/Util/AreaObjUtil.hpp"
+#include "JSystem/JGeometry/TVecInlines.hpp"
 
 CameraRepulsiveArea::~CameraRepulsiveArea() {
 
