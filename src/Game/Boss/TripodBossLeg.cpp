@@ -727,6 +727,10 @@ void TripodBossLeg::updateAnkleShadowMatrix() {
 }
 
 namespace MR {
+    f32 clamp(f32 value, f32 min, f32 max) NO_INLINE {
+        return clamp_inline(value, min, max);
+    }
+    
     void separateMatrixRotateYZX(TPos3f *a1, TPos3f *a2, const TPos3f &a3, const TPos3f &a4) {
         TPos3f v17;
         v17.invert(a3);

@@ -138,6 +138,19 @@ namespace MR {
     f32 clamp(f32, f32, f32);
     s32 clamp(s32, s32, s32);
 
+    inline f32 clamp_inline(f32 value, f32 min, f32 max) {
+        f32 result = min;
+
+        if (value < min) {
+            result = min;
+        } else if (value > max) {
+            result = max;
+        } else {
+            result = value;
+        }
+        return result;
+    }
+
     f32 getScaleWithReactionValueZeroToOne(f32, f32, f32);
 
     f32 getConvergeVibrationValue(f32, f32, f32, f32, f32);
