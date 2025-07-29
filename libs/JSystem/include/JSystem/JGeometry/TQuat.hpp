@@ -35,6 +35,7 @@ namespace JGeometry {
         void getZDir(TVec3<T> &rDest) const;
 
         void getEuler(TVec3<T> &rDest) const;
+        inline void setEuler(TVec3<T> const &v) { setEuler(v.x, v.y, v.z); };
         void setEuler(T _x, T _y, T _z);
         void setEulerZ(T _z);
 

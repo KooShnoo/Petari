@@ -6,4 +6,5 @@
 #include "JSystem/JGeometry/TVec.hpp"
 
 inline void TVec3f::zero() { x = y = z = 0; }
+// todo lol you do not need this
 inline void TVec3f::scale(f32 scalar) { mult(scalar); }

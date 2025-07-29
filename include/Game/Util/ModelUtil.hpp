@@ -54,4 +54,5 @@ namespace MR {
 
     void updateModelManager(LiveActor *);
     void calcAnimModelManager(LiveActor *);
+    void updateModelAnimPlayer(LiveActor *);
 };

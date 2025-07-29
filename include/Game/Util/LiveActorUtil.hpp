@@ -204,6 +204,8 @@ namespace MR {
     void startBva(const LiveActor*, const char*);
     void setBvaFrameAndStop(const LiveActor*, f32);
 
+    void stopBva(const LiveActor*);
+
     J3DFrameCtrl* getBckCtrl(const LiveActor*);
     J3DFrameCtrl* getBrkCtrl(const LiveActor*);
     J3DFrameCtrl* getBtkCtrl(const LiveActor*);
@@ -220,8 +222,10 @@ namespace MR {
     void setBvaRate(const LiveActor *, f32);
 
     void setBckFrame(const LiveActor*, f32);
+    void setBvaFrame(const LiveActor*, f32);
     f32 getBckFrameMax(const LiveActor*);
     f32 getBrkFrameMax(const LiveActor*);
+    f32 getBvaFrameMax(const LiveActor*, const char*);
     f32 getBtkFrameMax(const LiveActor*);
     void setBckFrameAndStop(const LiveActor*, f32);
 
@@ -384,6 +388,7 @@ namespace MR {
     s32 countHideGroupMember(const LiveActor *);
 
     f32 getBckFrame(const LiveActor *);
+    f32 getBvaFrame(const LiveActor *);
 
     f32 calcNerveValue(const LiveActor *, s32, s32, f32, f32);
 

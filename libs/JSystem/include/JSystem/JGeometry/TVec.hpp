@@ -247,6 +247,14 @@ namespace JGeometry {
             z = rVec.z;
         }
 
+        // todo: this is obviously not what this is called
+        template <typename T>
+        void set_no_inline(const TVec3<T>& rVec) NO_INLINE {
+            x = rVec.x;
+            y = rVec.y;
+            z = rVec.z;
+        }
+
         template <typename T>
         void set(T _x, T _y, T _z) NO_INLINE {
             x = _x;

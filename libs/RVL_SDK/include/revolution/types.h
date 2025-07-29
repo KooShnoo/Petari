@@ -80,6 +80,10 @@ const auto nullptr = __nullptr;
       typedef char STATIC_ASSERT_MAKE_NAME(__LINE__)[(cond) ? 1 : -1]
 #endif
 
+#define scoped_enum(name) namespace name { enum {
+#define scoped_enum_end() };}
+
+
 #ifdef __CWCC__
 // codewarrior-specific syntax
 #define AT_ADDRESS(addr) : (addr)
