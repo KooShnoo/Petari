@@ -60,7 +60,8 @@ public:
     virtual u32 receiveMsgTaken(HitSensor *, HitSensor *);
     virtual u32 receiveMsgThrow(HitSensor *, HitSensor *);
     virtual u32 receiveMsgApart(HitSensor *, HitSensor *);
-    virtual bool receiveOtherMsg(u32, HitSensor *, HitSensor *);
+    /// @todo @param msg is an undocumented enum
+    virtual bool receiveOtherMsg(u32 msg, HitSensor *pSender, HitSensor *pReceiver);
 
     void calcAnmMtx();
     void setNerve(const Nerve *);

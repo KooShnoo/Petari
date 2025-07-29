@@ -334,7 +334,7 @@ void RingBeam::exeSpread(){
         ec = mPosition;
     }
     // JMathInlineVEC::PSVECAdd(&_c0,&(_a8.scaleInline(mSpeed)),&_c0);
-    const JGeometry::TVec3<f32> foo = _a8.scaleInline(mSpeed);
+    const TVec3f foo = _a8.scaleInline(mSpeed);
     JMathInlineVEC::PSVECAdd(&_c0, &foo, &_c0);
     TVec3f temp11 = _c0;
     temp11 -= ec;
