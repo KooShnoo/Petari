@@ -20,7 +20,7 @@ public:
     static bool isPowerStarLeftInCometOnly();
     static bool isOnGameEventFlag(const char *);
     static bool isOnJustGameEventFlag(const char *);
-    static void updateGalaxyCometStatus(s32, s16, u16);
+    static void updateGalaxyCometStatus(s32, u16, u16);
     static void restoreGalaxyCometStatus(s32, u16 *, u16 *);
 
     static s32 getStarPieceNum();

@@ -1,9 +1,6 @@
 #include "Game/LiveActor/Nerve.hpp"
 #include "Game/System/GalaxyCometState.hpp"
 
-#define STATE_HIDE 0
-#define STATE_LAND 1
-
 namespace {
     NEW_NERVE(GalaxyCometStateHide, GalaxyCometState, Hide);
     NEW_NERVE(GalaxyCometStateLand, GalaxyCometState, Land);
@@ -43,7 +40,7 @@ void GalaxyCometState::forceToNext() {
 }
 
 s32 GalaxyCometState::getStateIndex() const {
-    s32 stateIndex = isHide() ? STATE_HIDE : isLand();
+    s32 stateIndex = isHide() ? GalaxyCometState::Hide : isLand();
 
     return stateIndex;
 }
@@ -54,10 +51,10 @@ s32 GalaxyCometState::getPastSecond() const {
 
 void GalaxyCometState::setStateAndPastSecond(int state, u16 pastSecond) {
     switch (state) {
-    case STATE_HIDE:
+    case GalaxyCometState::Hide:
         setNerve(&GalaxyCometStateHide::sInstance);
         break;
-    case STATE_LAND:
+    case GalaxyCometState::Land:
         setNerve(&GalaxyCometStateLand::sInstance);
         break;
     default:

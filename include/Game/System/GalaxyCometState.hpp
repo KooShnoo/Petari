@@ -44,6 +44,8 @@ public:
     /// @brief Updates the working nerve action when the Prankster Comet is in orbit.
     void exeLand();
 
+    enum { Hide, Land };
+
 private:
     /// @brief Determines if the working nerve action should be updated.
     /* 0x08 */ bool mIsUpdateNerve;

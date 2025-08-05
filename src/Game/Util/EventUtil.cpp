@@ -278,7 +278,7 @@ namespace MR {
 
     //Compared with cmplw instead of cmpw
     bool isAlreadyVisitedStage(const char *pStageName) {
-        GalaxyStatusAccessor pAccessor = makeGalaxyStatusAcessor(pStageName);
+        GalaxyStatusAccessor pAccessor = makeGalaxyStatusAccessor(pStageName);
         s32 i = 1;
         while (pAccessor.getScenarioNum() < i == false) {
             if (GameDataFunction::isOnGalaxyScenarioFlagAlreadyVisited(pStageName, i)) {
